@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <H1>This the Index page</H1>
+    <a href="about/" src="about.html">
+      about
+    </a>
+    |
+    <a href="contact/" src="contact.html">
+      contact
+    </a>
+    <table class="container">
+        <tr>
+          <th>Sr No </th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Can Vote</th>
+        </tr>
+        {% for peopel in people  %}
+        <tr>
+          <td>{{ forloop.counter}}</td>
+          <td>{{ peopel.name}}</td>
+          <td>{{ peopel.age}}</td>
+            <td>
+            {% if peopel.age >= 18 %}
+            👍
+            {% else %}
+            👎
+            {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tr>
+      </table>
+      {% endblock %}
